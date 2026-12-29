@@ -6,8 +6,7 @@ import ReadListsBooks from "../components/ReadListsBooks";
 import WishListsBooks from "../components/WishListsBooks";
 
 const ListedBooks = () => {
-  const { setReadLists, readLists } = useContext(BookContex);
-  console.log(readLists);
+  const { readLists, wishLists } = useContext(BookContex);
 
   return (
     <div>
@@ -65,7 +64,7 @@ const ListedBooks = () => {
       </div>
       <Tabs>
         <TabList>
-          <Tab >Read Books</Tab>
+          <Tab>Read Books</Tab>
           <Tab>Wishlists Books</Tab>
         </TabList>
 
@@ -73,7 +72,7 @@ const ListedBooks = () => {
           <ReadListsBooks readLists={readLists} />
         </TabPanel>
         <TabPanel>
-         <WishListsBooks />
+          <WishListsBooks wishLists={wishLists} />
         </TabPanel>
       </Tabs>
     </div>

@@ -20,8 +20,8 @@ const BookDetails = () => {
     yearOfPublishing,
   } = book;
 
-  const { handleReadLists } = useContext(BookContex);
-  //   console.log(demo);
+  const { handleReadLists,  handleWishLists, } = useContext(BookContex);
+   
 
   return (
     <div className="max-w-6xl mx-auto px-4 md:px-6 py-10">
@@ -105,7 +105,9 @@ const BookDetails = () => {
               Read
             </button>
 
-            <button className="btn bg-[#50B1C9] hover:bg-[#3D9CB4] text-white border-none px-8">
+            <button 
+            onClick={() => handleWishLists(book)}
+            className="btn bg-[#50B1C9] hover:bg-[#3D9CB4] text-white border-none px-8">
               Wishlist
             </button>
           </div>

@@ -6,6 +6,13 @@ import {
 import { Link } from "react-router";
 
 const ReadListsBooks = ({ readLists }) => {
+    if (readLists.length === 0) {
+    return (
+      <div className="text-center min-h-[50vh] flex items-center justify-center bg-[#F3F3F3] ">
+        <h2 className="text-4xl font-bold">No Read Lists Found</h2>
+      </div>
+    );
+  }
   return (
     <>
       <div className="space-y-6">
