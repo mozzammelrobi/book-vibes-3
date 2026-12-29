@@ -1,5 +1,6 @@
 import Navbar from "../components/Navbar";
 import Banner from "../components/Banner";
+import AllBooks from "./AllBooks";
 
 const HomePage = () => {
   return (
@@ -7,7 +8,8 @@ const HomePage = () => {
       <Navbar />
       <div className="mt-12 mb-25">
         <Banner />
-      </div>
+      </div> 
+      <AllBooks />
     </div>
   );
 };

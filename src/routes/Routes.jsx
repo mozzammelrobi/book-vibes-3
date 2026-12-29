@@ -1,6 +1,7 @@
 import { createBrowserRouter } from "react-router";
 import MainLayout from "../layout/MainLayout";
 import HomePage from "../pages/HomePage";
+import ErrorPage from "../components/ErrorPage";
 
 export const router = createBrowserRouter([
   {
@@ -12,5 +13,6 @@ export const router = createBrowserRouter([
         Component: HomePage,
       },
     ],
+    errorElement: <ErrorPage />,
   },
 ]);
