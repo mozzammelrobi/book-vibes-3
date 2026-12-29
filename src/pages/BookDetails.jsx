@@ -1,4 +1,6 @@
+import { useContext, useState } from "react";
 import { useLoaderData, useParams } from "react-router";
+import { BookContex } from "../contex/BookContex";
 
 const BookDetails = () => {
   const allBooks = useLoaderData();
@@ -18,11 +20,14 @@ const BookDetails = () => {
     yearOfPublishing,
   } = book;
 
+  const { handleReadLists } = useContext(BookContex);
+  //   console.log(demo);
+
   return (
     <div className="max-w-6xl mx-auto px-4 md:px-6 py-10">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
         {/* Book Image */}
-        <div className="bg-base-200 rounded-2xl flex items-center justify-center p-8 min-h-[350px] md:min-h-[480px]">
+        <div className="bg-base-200 rounded-2xl flex items-center justify-center p-8 min-h-87.5 md:min-h-120">
           <img
             src={image}
             alt={bookName}
@@ -93,7 +98,12 @@ const BookDetails = () => {
 
           {/* Buttons */}
           <div className="flex flex-wrap gap-3 pt-3">
-            <button className="btn btn-outline px-8">Read</button>
+            <button
+              onClick={() => handleReadLists(book)}
+              className="btn btn-outline px-8"
+            >
+              Read
+            </button>
 
             <button className="btn bg-[#50B1C9] hover:bg-[#3D9CB4] text-white border-none px-8">
               Wishlist

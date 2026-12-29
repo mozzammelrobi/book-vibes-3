@@ -3,6 +3,7 @@ import MainLayout from "../layout/MainLayout";
 import HomePage from "../pages/HomePage";
 import ErrorPage from "../components/ErrorPage";
 import BookDetails from "../pages/BookDetails";
+import ListedBooks from "../pages/ListedBooks";
 
 export const router = createBrowserRouter([
   {
@@ -15,6 +16,11 @@ export const router = createBrowserRouter([
         element: <BookDetails />,
         loader: async () => await fetch("/booksData.json"),
       },
+      {
+        path:'listed-books',
+        element:<ListedBooks />
+
+      }
     ],
     errorElement: <ErrorPage />,
   },

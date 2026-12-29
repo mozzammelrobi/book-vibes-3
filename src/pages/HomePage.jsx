@@ -5,7 +5,6 @@ import AllBooks from "./AllBooks";
 const HomePage = () => {
   return (
     <div>
-      <Navbar />
       <div className="mt-12 mb-25">
         <Banner />
       </div> 
