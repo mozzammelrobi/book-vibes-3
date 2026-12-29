@@ -2,15 +2,18 @@ import { createBrowserRouter } from "react-router";
 import MainLayout from "../layout/MainLayout";
 import HomePage from "../pages/HomePage";
 import ErrorPage from "../components/ErrorPage";
+import BookDetails from "../pages/BookDetails";
 
 export const router = createBrowserRouter([
   {
     path: "/",
     Component: MainLayout,
     children: [
+      { index: true, Component: HomePage },
       {
-        index: true,
-        Component: HomePage,
+        path: "book-details/:ID",
+        element: <BookDetails />,
+        loader: async () => await fetch("/booksData.json"),
       },
     ],
     errorElement: <ErrorPage />,

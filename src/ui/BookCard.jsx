@@ -1,6 +1,11 @@
+import { Link } from "react-router";
+
 const BookCard = ({ book }) => {
   return (
-    <div className="card bg-base-100 border border-gray-200 rounded-2xl p-6 shadow-none w-full ">
+    <Link
+      to={`book-details/${book.bookId}`}
+      className="card bg-base-100 border border-gray-200 rounded-2xl p-6 shadow-none w-full "
+    >
       {/* Book Image */}
       <figure className="bg-base-200 rounded-2xl h-60 p-5">
         <img
@@ -40,7 +45,7 @@ const BookCard = ({ book }) => {
           </div>
         </div>
       </div>
-    </div>
+    </Link>
   );
 };
 
