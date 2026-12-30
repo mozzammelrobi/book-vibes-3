@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import {
   HiOutlineDocumentReport,
   HiOutlineLocationMarker,
@@ -5,8 +6,29 @@ import {
 } from "react-icons/hi";
 import { Link } from "react-router";
 
-const ReadListsBooks = ({ readLists }) => {
-    if (readLists.length === 0) {
+const ReadListsBooks = ({ readLists, sortingType }) => {
+  const [filterByPages, setFilterByPages] = useState(readLists);
+
+  useEffect(() => {
+    if (sortingType) {
+      if (sortingType === "pages") {
+        const sortedData = [...readLists].sort(
+          (a, b) => a.totalPages - b.totalPages,
+        );
+        setFilterByPages(sortedData);
+      } else if (sortingType === "rating") {
+        const sortedData = [...readLists].sort((a, b) => a.rating - b.rating);
+        setFilterByPages(sortedData);
+      } else if ((sortingType = "year")) {
+        const sortedData = [...readLists].sort(
+          (a, b) => a.yearOfPublishing - b.yearOfPublishing,
+        );
+        setFilterByPages(sortedData);
+      }
+    }
+  }, [sortingType, readLists]);
+
+  if (filterByPages.length === 0) {
     return (
       <div className="text-center min-h-[50vh] flex items-center justify-center bg-[#F3F3F3] ">
         <h2 className="text-4xl font-bold">No Read Lists Found</h2>
@@ -16,7 +38,7 @@ const ReadListsBooks = ({ readLists }) => {
   return (
     <>
       <div className="space-y-6">
-        {readLists.map((book) => (
+        {filterByPages.map((book) => (
           <div
             key={book.id}
             className="mx-auto flex w-full max-w-6xl flex-col gap-6 rounded-2xl border border-gray-200 p-4 sm:p-6 md:flex-row"

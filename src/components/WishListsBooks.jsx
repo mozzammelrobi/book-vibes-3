@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import {
   HiOutlineDocumentReport,
   HiOutlineLocationMarker,
@@ -5,7 +6,28 @@ import {
 } from "react-icons/hi";
 import { Link } from "react-router";
 
-const WishListsBooks = ({ wishLists }) => {
+const WishListsBooks = ({ wishLists, sortingType }) => {
+  const [filterByPages, setFilterByPages] = useState(wishLists);
+
+  useEffect(() => {
+    if (sortingType) {
+      if (sortingType === "pages") {
+        const sortedData = [...wishLists].sort(
+          (a, b) => a.totalPages - b.totalPages,
+        );
+        setFilterByPages(sortedData);
+      } else if (sortingType === "rating") {
+        const sortedData = [...wishLists].sort((a, b) => a.rating - b.rating);
+        setFilterByPages(sortedData);
+      } else if ((sortingType = "year")) {
+        const sortedData = [...wishLists].sort(
+          (a, b) => a.yearOfPublishing - b.yearOfPublishing,
+        );
+        setFilterByPages(sortedData);
+      }
+    }
+  }, [sortingType, wishLists]);
+
   if (wishLists.length === 0) {
     return (
       <div className="text-center min-h-[50vh] flex items-center justify-center bg-[#F3F3F3] ">
@@ -15,7 +37,7 @@ const WishListsBooks = ({ wishLists }) => {
   }
   return (
     <div className="space-y-6">
-      {wishLists.map((book, ind) => (
+      {filterByPages.map((book, ind) => (
         <div
           key={ind}
           className="mx-auto flex w-full max-w-6xl flex-col gap-6 rounded-2xl border border-gray-200 p-4 sm:p-6 md:flex-row"

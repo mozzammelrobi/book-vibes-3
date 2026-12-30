@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import React, { useContext, useState } from "react";
 import { BookContex } from "../contex/BookContex";
 import { Tab, TabList, TabPanel, Tabs } from "react-tabs";
 import "react-tabs/style/react-tabs.css";
@@ -7,6 +7,8 @@ import WishListsBooks from "../components/WishListsBooks";
 
 const ListedBooks = () => {
   const { readLists, wishLists } = useContext(BookContex);
+  const [sortingType, setSortingType] = useState("");
+  // console.log(sortingType);
 
   return (
     <div>
@@ -48,13 +50,13 @@ const ListedBooks = () => {
                 tabIndex={-1}
                 className="menu dropdown-content bg-base-100 rounded-box z-40 mt-2 w-52 p-2 shadow"
               >
-                <li>
+                <li onClick={() => setSortingType("rating")}>
                   <a>Rating</a>
                 </li>
-                <li>
+                <li onClick={() => setSortingType("pages")}>
                   <a>Number of Pages</a>
                 </li>
-                <li>
+                <li onClick={() => setSortingType("year")}>
                   <a>Published Year</a>
                 </li>
               </ul>
@@ -69,10 +71,10 @@ const ListedBooks = () => {
         </TabList>
 
         <TabPanel>
-          <ReadListsBooks readLists={readLists} />
+          <ReadListsBooks readLists={readLists} sortingType={sortingType} />
         </TabPanel>
         <TabPanel>
-          <WishListsBooks wishLists={wishLists} />
+          <WishListsBooks wishLists={wishLists} sortingType={sortingType} />
         </TabPanel>
       </Tabs>
     </div>
