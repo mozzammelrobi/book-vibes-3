@@ -4,6 +4,7 @@ import HomePage from "../pages/HomePage";
 import ErrorPage from "../components/ErrorPage";
 import BookDetails from "../pages/BookDetails";
 import ListedBooks from "../pages/ListedBooks";
+import Chart from "../pages/Chart";
 
 export const router = createBrowserRouter([
   {
@@ -17,10 +18,10 @@ export const router = createBrowserRouter([
         loader: async () => await fetch("/booksData.json"),
       },
       {
-        path:'listed-books',
-        element:<ListedBooks />
-
-      }
+        path: "listed-books",
+        element: <ListedBooks />,
+      },
+      { path: "pages-of-read", element: <Chart /> },
     ],
     errorElement: <ErrorPage />,
   },
