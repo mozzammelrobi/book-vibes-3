@@ -1,10 +1,11 @@
+import BookConeChart from "../components/BookConeChart";
 
 const Chart = () => {
-    return (
-        <div>
-            <h1 className='text-4xl text-center'>chart view</h1>
-        </div>
-    );
+  return (
+    <div>
+      <BookConeChart />
+    </div>
+  );
 };
 
 export default Chart;
